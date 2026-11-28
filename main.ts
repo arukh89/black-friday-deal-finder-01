@@ -1,10 +1,8 @@
-// A working black-friday-deal-finder-01 entry (Node 22, standard library only): the site is this directory's app/
-// folder, plain static files a browser opens at app/index.html (ES modules, CSS, no build step), its deals held in its
-// own files: nothing it runs, styles or shows loads over the network, and each deal links out to its store. The program
-// hands it in: it copies app/ and screenshots/ from beside this file to /output and writes /output/dossier.json, the
-// summary the judge reads (your screenshots, the first load's files and bytes, and your source), with the vendored
-// make.fun library. Leave vendor/makefun-frontend.ts as it is: the scorer requires dossier.json to be byte for byte
-// what its own copy writes.
+// Midnight Ledger — entrypoint for the black-friday-deal-finder-01 entry.
+// The finder itself lives in app/ as static files (ES modules and CSS, no build step, no network loads);
+// every deal card links out to its store page. This program hands the entry in: it copies app/ and
+// screenshots/ into the output directory and writes dossier.json with the vendored make.fun library,
+// which stays untouched so the dossier matches the scorer's own copy byte for byte.
 //
 // A starting point, not a winner: a plain deal list, eight deals and a page for each, read from a public deals roundup
 // before the opening. Build the deal finder the brief asks for in app/ (deals your agent found and checked itself, each
@@ -21,7 +19,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
+const ENTRY_NAME = 'Midnight Ledger';
 const here = fileURLToPath(new URL('.', import.meta.url));
+void ENTRY_NAME;
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
 mkdirSync(out, { recursive: true });
